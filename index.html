@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathWay — Matematika</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- 3 SONIYALIK LOADING EKRANI -->
+    <div id="appLoadingScreen" class="loading-screen hidden">
+        <!-- Ekran bo‘ylab aylanuvchi rangli to‘rtburchaklar -->
+        <div class="loading-bg-shapes">
+            <div class="cube cube-1"></div>
+            <div class="cube cube-2"></div>
+            <div class="cube cube-3"></div>
+            <div class="cube cube-4"></div>
+            <div class="cube cube-5"></div>
+            <div class="cube cube-6"></div>
+            <div class="cube cube-7"></div>
+            <div class="cube cube-8"></div>
+            <div class="cube cube-9"></div>
+            <div class="cube cube-10"></div>
+        </div>
+
+        <div class="loading-center">
+            <!-- Markazdagi aylanuvchi rangli to‘rtburchaklar spinneri -->
+            <div class="cube-spinner">
+                <div class="spin-square sq-1"></div>
+                <div class="spin-square sq-2"></div>
+                <div class="spin-square sq-3"></div>
+                <div class="spin-square sq-4"></div>
+            </div>
+
+            <div class="loading-text-wrap">
+                <h2 class="loading-title">Loading<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></h2>
+                <div class="loading-progress-bar">
+                    <div class="loading-progress-fill"></div>
+                </div>
+                <p class="loading-subtext">MathWay tizimi tayyorlanmoqda</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN VA REGISTER -->
+
+    <section id="authPage" class="auth-page">
+        <div class="auth-card">
+
+            <div class="logo">∑ MathWay</div>
+
+            <h1 id="authTitle">Xush kelibsiz!</h1>
+
+            <p id="authSubtitle">
+                Davom etish uchun login-parolingizni kiriting.
+            </p>
+
+            <form id="authForm">
+
+                <label for="username">Login</label>
+                <input
+                    id="username"
+                    type="text"
+                    placeholder="Loginingiz"
+                    required
+                    minlength="3"
+                >
+
+                <label for="password">Parol</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Parolingiz"
+                    required
+                    minlength="4"
+                >
+
+                <button class="main-btn" id="authSubmit" type="submit">
+                    Kirish
+                </button>
+
+            </form>
+
+            <p id="authError" class="auth-error"></p>
+
+            <button id="switchAuth" class="switch-auth" type="button">
+                Akkauntingiz yo‘q bo‘lsa ro‘yhatdan o‘ting.
+            </button>
+
+            <button id="openAdminLoginBtn" class="admin-entry-btn" type="button">
+                ⚙️ Admin bo‘lob kirish
+            </button>
+
+            <div id="authMigrationBox" class="migration-box hidden">
+                <p>📦 Ushbu qurilmada eski (localStorage) akkauntlar topildi.</p>
+                <button id="migrateLocalBtnAuth" class="migration-btn" type="button">
+                    🔄 Umumiy bazaga xavfsiz ko‘chirish
+                </button>
+                <small id="migrateStatusAuth"></small>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ASOSIY SAYT -->
+
+    <div id="sitePage" class="hidden">
+
+        <header class="topbar">
+
+            <a class="brand" href="#">∑ MathWay</a>
+
+            <div class="top-right">
+
+                <span class="user-label">
+                 👱‍♂️ <b id="currentUser"></b>
+                </span>
+
+                <span class="stat">
+                    🔥 <b id="streakCount">0</b>
+                </span>
+
+                <span class="stat coin">
+                    <span class="tangacha"></span><b id="coinCount">0</b>
+                </span>
+
+                <button id="topbarPremiumBadge" class="topbar-premium-pill locked" type="button" onclick="showPage('premium')">
+                    🔒 Oddiy
+                </button>
+
+                <button id="siteAdminBtn" class="topbar-admin-btn" type="button" title="Admin Panel">
+                    ⚙️ Admin
+                </button>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Chiqish
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- GLOBAL E'LON BANNERI -->
+        <div id="globalAnnouncementBanner" class="global-announcement hidden"></div>
+
+        <div class="layout">
+
+            <aside class="sidebar">
+
+                <button class="nav-btn active" data-page="learn" onclick="showPage('learn')">
+                    🧠 O‘rganish
+                </button>
+
+                <button class="nav-btn" data-page="shop" onclick="showPage('shop')">
+                    🛍️ Shop
+                </button>
+
+                <button class="nav-btn nav-premium-btn" data-page="premium" onclick="showPage('premium')">
+                    👑 Premium darslar
+                </button>
+
+                <div class="side-note">
+                    <b>🎯 Maqsading sari!</b>
+                    <p>
+                        Har kuni test yechib,
+                        matematikani biz bilan o‘rgan.
+                    </p>
+                </div>
+
+            </aside>
+
+            <main class="main">
+
+                <!-- LEARN -->
+
+                <section id="learnPage">
+
+                    <div class="welcome">
+
+                        <div>
+                            <p class="eyebrow">
+                                MATEMATIKA SARGUZASHTI
+                            </p>
+
+                            <h1>Bilimingni oshir! 🚀</h1>
+
+                            <p>
+                                Kunlik testlarni tugatib,
+                                keyingi kunga o‘t.
+                            </p>
+                        </div>
+
+                        <div class="math-art">
+                            π + ∑
+                        </div>
+
+                    </div>
+
+                    <div class="progress-box">
+
+                        <div class="progress-line">
+                            <b>Umumiy natija</b>
+                            <span id="overallText">0 / 180 kun</span>
+                        </div>
+
+                        <div class="track">
+                            <div id="overallBar" class="fill"></div>
+                        </div>
+
+                    </div>
+
+                    <div id="levelsContainer"></div>
+
+                </section>
+
+                <!-- SHOP -->
+
+                <section id="shopPage" class="hidden">
+
+                    <div class="shop-banner">
+                        <div class="shop-banner-info">
+                            <p class="eyebrow">SHIRINLIKLAR BOZORI</p>
+                            <h1>Math shop🛍</h1>
+                            <p class="shop-desc">
+                                Matematika masalalarini yechib coin ishlang va sevimli shirinliklaringizni xarid qiling!
+                            </p>
+                        </div>
+                        <div class="shop-balance-card">
+                            <span class="balance-label">Sizning balansingiz:</span>
+                            <div class="balance-display">
+                                <span class="tangacha lg"></span> <b id="shopCoinCount">0</b> <span class="coin-text">coin</span>
+                            </div>
+                            <button id="dailyBonusBtn" class="bonus-btn" type="button">
+                                🎁 Kunlik so‘vg‘a
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Do'kon boshqaruvi va kategoriyalar -->
+                    <div class="shop-controls">
+                        <div class="category-tabs" id="categoryTabs">
+                            <button class="cat-btn active" data-cat="all">Barchasi</button>
+                            <button class="cat-btn" data-cat="nesquik">🐰 Nesquik</button>
+                            <button class="cat-btn" data-cat="chocolate">🍫 Shokoladlar</button>
+                            <button class="cat-btn" data-cat="drink">🥤 Kakao & Ichimlik</button>
+                            <button class="cat-btn" data-cat="cookie">🍪 Pechenye & Vafli</button>
+                            <button class="cat-btn" data-cat="candy">🍬 Konfet & Marmelad</button>
+                        </div>
+
+                        <div class="shop-view-switch">
+                            <button id="shopTabBtn" class="view-switch-btn active" type="button">
+                                🏪 Do‘kon (<span id="shopCatalogCount">0</span>)
+                            </button>
+                            <button id="inventoryTabBtn" class="view-switch-btn" type="button">
+                                🛒 Savatcham (<span id="myInventoryCount">0</span>)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TOVARLAR RO'YXATI -->
+                    <div id="shopProductsView">
+                        <div id="shopProductsGrid" class="shop-grid"></div>
+                    </div>
+
+                    <!-- XARIDLARIM (SAVATCHAM / INVENTAR) -->
+                    <div id="shopInventoryView" class="hidden">
+                        <div class="inventory-section-header">
+                            <div>
+                                <h2>🛒 Mening shirinliklarim</h2>
+                                <p>Siz xarid qilgan barcha mazali mahsulotlar shu yerda saqlanadi.</p>
+                            </div>
+                        </div>
+                        <div id="inventoryGrid" class="inventory-grid"></div>
+                        <div id="emptyInventory" class="empty-inventory hidden">
+                            <div class="empty-inv-icon">🧺</div>
+                            <h3>Hozircha shirinlik xarid qilmadingiz</h3>
+                            <p>Do‘kondan Nesquik yoki boshqa shirinliklarni tanlab xarid qiling!</p>
+                            <button id="goShoppingBtn" class="main-btn go-shop-btn" type="button">
+                                🏪 Do‘konga qaytish
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- TEST OYNASI -->
+
+    <div id="testModal" class="modal hidden">
+
+        <div class="test-card">
+
+            <div class="test-top-bar">
+                <button id="backTestBtn" class="back-btn" type="button" onclick="closeTest()">
+                    ❌ Chiqish (Ortga)
+                </button>
+                <button id="prevTestBtn" class="prev-test-btn" type="button" onclick="goToPrevTest()">
+                    ⬅️ Oldingi test
+                </button>
+                <button id="closeTest" class="close-modal-btn" type="button" title="Yopish" onclick="closeTest()">
+                    ✕
+                </button>
+            </div>
+
+            <div class="test-meta">
+
+                <b id="testLevel">START</b>
+
+                <span id="testDay">1-kun</span>
+
+                <span id="testNumber">Test 1 / 3</span>
+
+            </div>
+
+            <div class="track">
+                <div id="testProgress" class="fill"></div>
+            </div>
+
+            <h2 id="testTitle">1-test</h2>
+
+            <p id="questionText" class="question"></p>
+
+            <div id="answerList" class="answer-list"></div>
+
+            <p id="testFeedback" class="feedback"></p>
+
+            <div class="test-actions">
+                <button id="backTestBottomBtn" class="back-btn-bottom" type="button" onclick="closeTest()">
+                    ✕ Chiqish (Ortga)
+                </button>
+                <button id="testAction" class="main-btn" disabled>
+                    Javobni tanlang
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SAYT PROFILAKTIKASI (TEXNIK ISHLAR) EKRANI -->
+    <div id="maintenanceScreen" class="maintenance-screen hidden">
+        <div class="maintenance-card">
+            <div class="maintenance-icon">🛠️</div>
+            <h2>Sayt vaqtinchalik to‘xtatilgan</h2>
+            <p id="maintenanceMsgText">
+                Saytda texnik profilaktika va yangilanish ishlari olib borilmoqda. Tez orada qayta ishga tushiriladi!
+            </p>
+            <div class="maintenance-status-badge">
+                <span class="maint-pulse"></span> Texnik ishlar rejimi faol
+            </div>
+            <div class="maintenance-actions">
+                <button id="maintAdminBtn" class="main-btn maint-admin-btn" type="button">
+                    Administrator kirishi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminLoginModal" class="modal hidden">
+        <div class="admin-login-card">
+            <div class="admin-card-header">
+                <span class="admin-icon-badge">🎫</span>
+                <h2>Admin Panelga Kirish</h2>
+                <p>Saytni to‘liq boshqarish uchun maxsus kirish oynasi</p>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Admin Login</label>
+                    <input id="adminUsername" type="text" placeholder="Kiritish" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Admin Parol</label>
+                    <input id="adminPassword" type="password" placeholder="Kiritish" autocomplete="off" required>
+                </div>
+                <p id="adminLoginError" class="auth-error"></p>
+                <div class="admin-login-buttons">
+                    <button id="closeAdminLoginBtn" class="back-btn-bottom" type="button">
+                        ❌ Bekor qilish
+                    </button>
+                    <button id="adminLoginSubmit" class="main-btn" type="submit">
+                        Kirish ✅
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD MODAL -->
+    <div id="adminPanelModal" class="modal hidden">
+        <div class="admin-panel-card">
+            
+            <!-- ADMIN HEADER -->
+            <div class="admin-panel-header">
+                <div class="admin-header-title">
+                    <div class="admin-crown">🎫</div>
+                    <div>
+                        <h2>MathWay Boshqaruv Markazi (Admin Panel)</h2>
+                        <p>Saytni to‘liq nazorat qilish va boshqarish tizimi</p>
+                    </div>
+                </div>
+                <div class="admin-header-controls">
+                    <span id="siteStatusBadge" class="admin-status-pill online">🟢 Sayt Faol</span>
+                    <button id="closeAdminPanelBtn" class="admin-exit-btn" type="button">
+                        ❌ Chiqish (Ortga)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ADMIN STATS CARDS -->
+            <div class="admin-stats-row">
+                <div class="admin-stat-card">
+                    <div class="stat-icon">👬</div>
+                    <div class="stat-data">
+                        <span class="stat-number" id="adminTotalUsers">0</span>
+                        <span class="stat-title">Foydalanuvchilar</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon"><span class="tangacha lg"></span></div>
+                    <div class="stat-data">
+                        <span class="stat-number" id="adminTotalCoins">0</span>
+                        <span class="stat-title">Tizimdagi Jami Coin</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-data">
+                        <span class="stat-number" id="adminTotalDaysDone">0</span>
+                        <span class="stat-title">Bajarilgan Kunlar</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-data">
+                        <span class="stat-number" id="adminCooldownStatus">24 soat</span>
+                        <span class="stat-title">Test Rejimi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN NAVIGATION TABS -->
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" data-tab="users" id="adminTabUsersBtn" type="button">
+                    👬 Foydalanuvchilar Ro‘yxati (<span id="adminUsersCountBadge">0</span>)
+                </button>
+                <button class="admin-tab-btn" data-tab="controls" id="adminTabControlsBtn" type="button">
+                    🛠️ Sayt Boshqaruvi & Texnik Rejim
+                </button>
+                <button class="admin-tab-btn" data-tab="broadcast" id="adminTabBroadcastBtn" type="button">
+                    📢 E‘lonlar & Do‘kon Sozlamalari
+                </button>
+            </div>
+
+            <!-- TAB 1: FOYDALANUVCHILAR RO'YXATI -->
+            <div id="adminTabUsersContent" class="admin-tab-content active">
+                <div class="admin-users-toolbar">
+                    <div class="admin-search-box">
+                        <span class="search-icon">🔍</span>
+                        <input id="adminSearchInput" type="text" placeholder="Foydalanuvchini login bo‘yicha qidirish...">
+                    </div>
+                    <div class="admin-toolbar-actions">
+                        <button id="adminGiftAllBtn" class="admin-action-btn primary" type="button">
+                            🎁 Barchaga +50 coin<span class="tangacha sm"></span> berish
+                        </button>
+                        <button id="adminRefreshUsersBtn" class="admin-action-btn secondary" type="button">
+                            🔄 Yangilash
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-users-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Foydalanuvchi</th>
+                                <th>Parol</th>
+                                <th>Coin Balansi</th>
+                                <th>Bajarilgan Kunlar</th>
+                                <th>Ketma-ketlik (Streak)</th>
+                                <th>Inventar</th>
+                                <th style="text-align: right;">Boshqarish Amallari</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody">
+                            <!-- JS orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                    <div id="adminNoUsersMessage" class="empty-inventory hidden">
+                        <div class="empty-inv-icon">👤</div>
+                        <h3>Hech qanday foydalanuvchi topilmadi</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SAYT BOSHQARUVI & TEXNIK REJIM -->
+            <div id="adminTabControlsContent" class="admin-tab-content hidden">
+                <div class="admin-controls-grid">
+                    
+                    <!-- KARTA 1: SAYTNI VAQTINCHALIK O'CHIRISH -->
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <span class="card-icon">⛔</span>
+                            <div>
+                                <h3>Saytni Vaqtinchalik O‘chirish (Texnik Profilaktika)</h3>
+                                <p>Foydalanuvchilar uchun saytni vaqtinchalik yopib qo‘yish yoki qayta yoqish</p>
+                            </div>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="status-indicator-box" id="maintenanceStatusBox">
+                                <span class="status-indicator-dot online"></span>
+                                <b id="maintenanceStatusLabel">Hozirda sayt barcha foydalanuvchilar uchun ochiq va faol.</b>
+                            </div>
+                            <div class="form-group" style="margin-top: 14px;">
+                                <label for="maintenanceMsgInput">Foydalanuvchilarga ko‘rinadigan xabar:</label>
+                                <input id="maintenanceMsgInput" type="text" placeholder="Saytda texnik ta'mirlash olib borilmoqda. Tez orada qaytamiz! 🛠️">
+                            </div>
+                            <div class="admin-btn-row">
+                                <button id="adminToggleMaintenanceBtn" class="admin-action-btn danger" type="button">
+                                    🔴 Saytni Vaqtinchalik O‘chirish
+                                </button>
+                                <button id="adminSaveMaintMsgBtn" class="admin-action-btn secondary" type="button">
+                                    💾 Xabarni saqlash
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTA 2: 24 SOATLIK TEST CHEKLOVI -->
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <span class="card-icon">⏳</span>
+                            <div>
+                                <h3>Testlarning 24 Soatlik Kutish Qoidasi</h3>
+                                <p>Har kungi 3 ta test tugagach, keyingi kun 24 soatdan so‘ng ochilishini boshqarish</p>
+                            </div>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="status-indicator-box" id="cooldownStatusBox">
+                                <span class="status-indicator-dot online"></span>
+                                <b id="cooldownStatusLabel">24 soatlik kutish rejimi: YOQILGAN ✅</b>
+                            </div>
+                            <p class="admin-hint-text">
+                                Agar ushbu cheklovni o‘chirsangiz, barcha kunlar va testlar kutmasdan ketma-ket darhol ochiladi (test sinovi uchun juda qulay).
+                            </p>
+                            <div class="admin-btn-row">
+                                <button id="adminToggleCooldownBtn" class="admin-action-btn primary" type="button">
+                                    🔄 Cheklovni O‘zgartirish (O‘chirish / Yoqish)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTA 3: YANGI AKKAUNTLAR COIN MIQDORI -->
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <span class="card-icon">🎁</span>
+                            <div>
+                                <h3>Yangi Akkauntlar Boshlang‘ich Bonusi</h3>
+                                <p>Yangi ro‘yxatdan o‘tgan foydalanuvchiga beriladigan dastlabki coin miqdori</p>
+                            </div>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="form-group">
+                                <label for="initialCoinsSelect">Boshlang‘ich coin miqdori:</label>
+                                <select id="initialCoinsSelect" class="admin-select">
+                                    <option value="15">15 coin (standart)</option>
+                                    <option value="30">30 coin</option>
+                                    <option value="50">50 coin (saxiy start)</option>
+                                    <option value="100">100 coin (vip start)</option>
+                                    <option value="200">200 coin</option>
+                                </select>
+                            </div>
+                            <div class="admin-btn-row">
+                                <button id="adminSaveInitialCoinsBtn" class="admin-action-btn secondary" type="button">
+                                    💾 Miqdorni Saqlash
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 3: E'LONLAR & DO'KON SOZLAMALARI -->
+            <div id="adminTabBroadcastContent" class="admin-tab-content hidden">
+                <div class="admin-controls-grid">
+
+                    <!-- KARTA 1: SAYT TEPASIDAGI E'LON -->
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <span class="card-icon">📢</span>
+                            <div>
+                                <h3>Sayt Bo‘ylab Global E‘lon (Banner)</h3>
+                                <p>Barcha foydalanuvchilar ekranining eng tepasida ko‘rinadigan e‘lon satri</p>
+                            </div>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="form-group">
+                                <label for="adminAnnouncementInput">E‘lon matni:</label>
+                                <input id="adminAnnouncementInput" type="text" placeholder="Masalan: 🎉 Diqqat! Bugun barcha testlar uchun 2x coin beriladi!">
+                            </div>
+                            <div class="admin-btn-row">
+                                <button id="adminPublishAnnouncementBtn" class="admin-action-btn primary" type="button">
+                                    📢 E‘lonni Saytda Ko‘rsatish
+                                </button>
+                                <button id="adminRemoveAnnouncementBtn" class="admin-action-btn danger" type="button">
+                                    ✕ E‘lonni O‘chirish
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTA 2: 2X BONUS VA DO'KON SOVG'ALARI -->
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <span class="card-icon">✨</span>
+                            <div>
+                                <h3>Kunlik Bonusni 2x Qilish (Aksiya)</h3>
+                                <p>Do‘kondagi har kungi bonus miqdorini 5 coindan 10 coinga oshirish</p>
+                            </div>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="status-indicator-box" id="doubleBonusStatusBox">
+                                <span class="status-indicator-dot offline"></span>
+                                <b id="doubleBonusStatusLabel">2x bonus: O‘CHIRILGAN (Kuniga +5 coin)</b>
+                            </div>
+                            <div class="admin-btn-row">
+                                <button id="adminToggleDoubleBonusBtn" class="admin-action-btn secondary" type="button">
+                                    ✨ 2x Bonusni Yoqish / O‘chirish
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTA 3: MA'LUMOTLARNI TOZALASH / ZAXIRA -->
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <span class="card-icon">🧹</span>
+                            <div>
+                                <h3>Tizim Ma'lumotlarini Boshqarish</h3>
+                                <p>Tizimni tozalash yoki barcha hisoblarni tekshirish</p>
+                            </div>
+                        </div>
+                        <div class="admin-card-body">
+                            <p class="admin-hint-text">
+                                Diqqat! Barcha akkauntlarni o‘chirish qaytarilmas amal hisoblanadi.
+                            </p>
+                            <div class="admin-btn-row">
+                                <button id="adminResetAllDataBtn" class="admin-action-btn danger" type="button">
+                                    🚮 Barcha Akkauntlarni O‘chirish (Tozalash)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
